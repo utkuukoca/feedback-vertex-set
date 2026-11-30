@@ -1,4 +1,4 @@
-# Analysis / Figures
+# Graph Figure Generation
 
 Plots for the experiments. The Go code in the repository root is **not modified**; this folder
 only parses the output of `make bench`.
@@ -8,8 +8,8 @@ only parses the output of `make bench`.
 One command (benchmark + Python setup + figures), from the repository root:
 
 ```sh
-sh analysis/run.sh                                            # macOS / Linux
-powershell -ExecutionPolicy Bypass -File analysis\run.ps1     # Windows
+sh graph-figure-generation-code/run.sh                                         # macOS / Linux
+powershell -ExecutionPolicy Bypass -File graph-figure-generation-code\run.ps1  # Windows
 ```
 
 Add `--skip-bench` (`-SkipBench` on Windows) to only redraw the figures from the existing
@@ -19,7 +19,7 @@ Manual steps:
 
 ```sh
 # 1) benchmark (from the repository root)
-make bench > analysis/bench.txt 2>&1 && cd analysis
+make bench > graph-figure-generation-code/bench.txt 2>&1 && cd graph-figure-generation-code
 
 # 2) plots
 python3 -m venv .venv && .venv/bin/pip install matplotlib numpy   # once

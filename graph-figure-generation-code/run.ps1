@@ -2,7 +2,7 @@
 # Author: Mohamed Abdrabou (xabdram00)
 #
 # One-shot (Windows): benchmark -> figures.
-#   powershell -ExecutionPolicy Bypass -File analysis\run.ps1
+#   powershell -ExecutionPolicy Bypass -File graph-figure-generation-code\run.ps1
 # Add -SkipBench to only redraw the figures from the existing bench.txt.
 param([switch]$SkipBench)
 $ErrorActionPreference = "Stop"
@@ -12,7 +12,7 @@ if (-not $SkipBench) {
     Write-Host "==> running benchmark (~15 s)"
     Push-Location ..
     go test -run '^$' -bench '^BenchmarkFVS$' -benchmem -benchtime=50ms -count=1 -cpu=1 2>&1 |
-        Out-File -Encoding utf8 analysis\bench.txt
+        Out-File -Encoding utf8 (Join-Path $PSScriptRoot "bench.txt")
     Pop-Location
 }
 

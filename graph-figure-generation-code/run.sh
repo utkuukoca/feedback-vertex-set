@@ -2,7 +2,7 @@
 # Author: Utku Koca (xkocaut00)
 # Author: Mohamed Abdrabou (xabdram00)
 #
-# One-shot: benchmark -> figures. Run from anywhere: sh analysis/run.sh
+# One-shot: benchmark -> figures. Run from anywhere: sh graph-figure-generation-code/run.sh
 # Pass --skip-bench to only redraw the figures from the existing bench.txt.
 set -e
 cd "$(dirname "$0")"
